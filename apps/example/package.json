@@ -4,8 +4,8 @@
   "private": true,
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
-    "@nanostores/i18n": "^2.0.0",
-    "astro": "^7.5.3",
+    "@nanostores/i18n": "^2.1.1",
+    "astro": "^7.5.8",
     "astro-loader-i18n": "workspace:*",
     "astro-nanostores-i18n": "workspace:*",
     "limax": "^4.2.3",
