@@ -1,5 +1,11 @@
 # astro-nanostores-i18n
 
+## 1.0.5
+
+### Patch Changes
+
+- 78eff43: Add v2 as compatible @nanostores/i18 dependency
+
 ## 1.0.4
 
 ### Patch Changes
