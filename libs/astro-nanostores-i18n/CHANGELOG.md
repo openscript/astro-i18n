@@ -1,5 +1,11 @@
 # astro-nanostores-i18n
 
+## 1.0.4
+
+### Patch Changes
+
+- 406697c: Fix pruning so it preserves non-plain objects
+
 ## 1.0.3
 
 ### Patch Changes
