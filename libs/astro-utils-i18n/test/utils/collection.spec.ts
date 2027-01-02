@@ -85,6 +85,56 @@ describe("getAllUniqueKeys", () => {
 });
 
 describe("pruneLocales", () => {
+  it("should preserve prototype-backed image metadata while pruning surrounding locale data", () => {
+    class ImageMetadata {
+      src = "./diego-steiner.webp";
+
+      get format() {
+        return "webp";
+      }
+    }
+    const image = new ImageMetadata();
+    const result = pruneLocales(
+      {
+        title: { en: "Team", de: "Teammitglieder" },
+        image,
+        nested: { image, title: { en: "Member", de: "Mitglied" } },
+        images: [image, { image, title: { en: "Member", de: "Mitglied" } }],
+        localizedImage: { en: image, de: null },
+      },
+      ["en", "de"],
+      "en"
+    );
+
+    expect(result).toEqual({
+      title: "Team",
+      image,
+      nested: { image, title: "Member" },
+      images: [image, { image, title: "Member" }],
+      localizedImage: image,
+    });
+    expect(result.image).toBe(image);
+    expect((result.nested as { image: ImageMetadata }).image).toBe(image);
+    expect((result.images as [ImageMetadata, { image: ImageMetadata }])[0]).toBe(image);
+    expect((result.images as [ImageMetadata, { image: ImageMetadata }])[1].image).toBe(image);
+    expect(result.localizedImage).toBe(image);
+    expect((result.image as ImageMetadata).format).toBe("webp");
+  });
+
+  it("should preserve non-plain objects even when they contain locale keys", () => {
+    class Value {
+      en = "not a locale map";
+    }
+    const value = new Value();
+    const date = new Date("2027-01-02T00:00:00Z");
+    const result = pruneLocales({ value, date, items: [value, date] }, ["en", "de"], "en");
+
+    expect(result.value).toBe(value);
+    expect(result.date).toBe(date);
+    expect((result.items as unknown[])[0]).toBe(value);
+    expect((result.items as unknown[])[1]).toBe(date);
+  });
+
   it("should prune locales with top level locale data as objects", () => {
     const result = () => {
       pruneLocales(

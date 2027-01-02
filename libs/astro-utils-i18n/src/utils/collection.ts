@@ -23,6 +23,8 @@ export function getAllUniqueKeys(obj: Record<string, unknown>, keys = new Set<st
 }
 
 function recursivePruneLocales(obj: Record<string, unknown>, locales: string[], locale: string) {
+  if (Object.getPrototypeOf(obj) !== Object.prototype) return obj;
+
   const result: Record<string, unknown> = {};
 
   for (const [key, value] of Object.entries(obj)) {
@@ -33,7 +35,7 @@ function recursivePruneLocales(obj: Record<string, unknown>, locales: string[], 
         }
         return item;
       });
-    } else if (value && typeof value === "object") {
+    } else if (value && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
       const valueAsRecord = value as Record<string, unknown>;
       const hasLocales = Object.keys(valueAsRecord).some((k) => locales.includes(k));
       let prunedValue: unknown | undefined;
