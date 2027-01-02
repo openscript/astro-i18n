@@ -1,5 +1,11 @@
 # astro-loader-i18n
 
+## 1.1.1
+
+### Patch Changes
+
+- 406697c: Fix pruning so it preserves non-plain objects
+
 ## 1.1.0
 
 ### Minor Changes
